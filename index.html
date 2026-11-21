@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emmanuel Velazquez — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, precise, quiet confidence — a developer tool's docs page
+   IDEA: an engineering spec sheet — every build drawn as an exploded hairline schematic with its bill of materials
+   PICTURE: isometric exploded stacks (Safety Home Assistant, Sweepdle, WestHaven) + bell-curve card
+   COLOUR and TYPE: #FAFAFA / #111 monochrome, #E4E4E7 hairlines, colour only in syntax and badges; Geist + JetBrains Mono
+   LAYOUT: strip, nav with tabs, hero + bento, track cards, tabbed panels, footer columns */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAFAFA,#0A0A0B);--card:light-dark(#FFFFFF,#111113);--ink:light-dark(#111111,#F4F4F5);
+--muted:light-dark(#71717A,#A1A1AA);--line:light-dark(#E4E4E7,#27272A);--line2:light-dark(#D4D4D8,#3F3F46);
+--soft:light-dark(#F4F4F5,#18181B);--btn:light-dark(#111111,#FAFAFA);--btnInk:light-dark(#FFFFFF,#111111);
+--k1:light-dark(#7C3AED,#C4B5FD);--k2:light-dark(#0369A1,#7DD3FC);--k3:light-dark(#B45309,#FCD34D);--k4:light-dark(#15803D,#86EFAC)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(36px,5.2vw,58px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}.mut{color:var(--muted)}
+.strip{border-bottom:1px solid var(--line);font-size:13.5px;text-align:center;padding:9px 16px;background:var(--card)}
+.strip a{text-decoration:none;font-weight:500}.strip span{color:var(--muted)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.logo{font-weight:600;font-size:15px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-inline-end:auto}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--btn);color:var(--btnInk);display:grid;place-items:center;font:500 11px "JetBrains Mono",monospace;font-style:normal;flex:none}
+.tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.tabs a{text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;color:var(--muted);min-height:34px}
+.tabs a[aria-current=page]{background:var(--soft);color:var(--ink);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:9999px;padding:11px 20px;font:500 14.5px Geist,sans-serif;text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--btnInk);cursor:pointer;min-height:44px}
+.pill.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.pill:focus-visible,.tabs a:focus-visible,button:focus-visible,input:focus-visible,.legend li:focus-visible{outline:2px solid var(--k2);outline-offset:2px}
+nav .pill{padding:8px 16px;min-height:36px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(40px,6vw,88px) 0 40px;align-items:center}
+.hero p.lead{font-size:18px;color:var(--muted);margin:20px 0 28px;max-width:34em}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.hb .bell{grid-column:span 6;padding:18px 20px 8px}
+.hb .chip,.hb .stat{grid-column:span 3;padding:18px 20px}
+.lab{font:500 12px "JetBrains Mono",monospace;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.big{font-size:clamp(34px,4vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:10px}
+.bell svg{width:100%;height:auto;display:block}
+.chip svg{width:100%;height:96px;display:block;margin-top:8px;color:var(--muted)}
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin-bottom:56px}
+.tracks>div{padding:22px;border-inline-end:1px solid var(--line)}.tracks>div:last-child{border:0}
+.tracks .st{font:12.5px "JetBrains Mono",monospace;color:var(--ink);margin:8px 0 10px}
+.tracks .tp{font-size:14px;color:var(--muted)}
+.badge{display:inline-block;font:500 11px "JetBrains Mono",monospace;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);vertical-align:2px}
+.badge.g{border-color:transparent;background:linear-gradient(90deg,color-mix(in srgb,var(--k1) 16%,transparent),color-mix(in srgb,var(--k2) 16%,transparent));color:var(--ink)}
+.badge.n{border-color:transparent;background:color-mix(in srgb,var(--k4) 14%,transparent);color:var(--ink)}
+.dim{opacity:.55}
+.panel{display:none;padding-bottom:72px}.panel.on{display:block}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ph p{max-width:36em}
+/* exploded view */
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.feat .tx{padding:clamp(20px,3vw,36px);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.xv{position:relative;height:var(--h,440px);--s:190px;--x:0;--gap:calc(6px + var(--x) * .42px);background:radial-gradient(circle at 50% 50%,var(--soft),transparent 70%)}
+.feat .xv{height:auto;min-height:600px;--s:250px;--gap:calc(6px + var(--x) * .72px)}
+.xv::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;opacity:.5;mask:radial-gradient(circle,#000 30%,transparent 75%)}
+.stage{position:absolute;inset:0 0 56px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-38deg)}
+.plate{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border:1px solid var(--line2);border-radius:14px;background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--muted);transform:translateZ(calc(var(--z) * var(--gap)));transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s,color .2s;cursor:pointer}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.plate .n{position:absolute;top:8px;left:10px;font:500 10px "JetBrains Mono",monospace}
+.plate.hot{border-color:var(--ink);color:var(--ink);background:var(--card)}
+.ctl{position:absolute;left:14px;right:14px;bottom:6px;display:flex;align-items:center;gap:12px;font:12px "JetBrains Mono",monospace;color:var(--muted)}
+.ctl input{flex:1;accent-color:var(--btn);height:44px}
+.ctl button{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+.legend{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.legend li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.legend li span{font:12px "JetBrains Mono",monospace;color:var(--muted);padding-top:2px}
+.legend li small{grid-column:2;color:var(--muted);font-size:13px;line-height:1.4}
+.legend li.hot{background:var(--soft)}
+.callout{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;background:var(--bg);display:flex;gap:10px;align-items:flex-start}
+.callout b{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:12px "JetBrains Mono",monospace;padding:4px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:12px;overflow:hidden}
+.uses>div{padding:18px 20px;border-inline-end:1px solid var(--line)}.uses>div:last-child{border:0}
+.uses h3{font-size:15.5px;margin:8px 0 6px}.uses p{font-size:14px;color:var(--muted);line-height:1.5}
+.uses svg{width:28px;height:28px;color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.pc{display:flex;flex-direction:column}
+.pc .xv{--h:280px;--s:140px;border-bottom:1px solid var(--line)}
+.pc .bd{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pc ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;margin-top:auto}
+.kpis div{padding:12px 14px;border-inline-end:1px solid var(--line)}.kpis div:last-child{border:0}
+.kpis b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}.kpis small{color:var(--muted);font-size:12.5px;line-height:1.3;display:block}
+pre{margin:0;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:12.5px/1.65 "JetBrains Mono",monospace}
+.c1{color:var(--k1)}.c2{color:var(--k2)}.c3{color:var(--k3)}.c4{color:var(--muted)}.c5{color:var(--k4)}
+/* skills */
+.sk .card{padding:22px}
+.sk .w2{grid-column:span 2}.sk .w3{grid-column:span 3}.sk .w4{grid-column:span 4}
+.sk h3{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:start;font:500 12px "JetBrains Mono",monospace;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td em{display:block;font-style:normal;color:var(--muted);font-size:13px}
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
+.ab .card{padding:24px}
+.ab p+p{margin-top:12px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:14.5px;margin-top:16px}
+.dl dt{font:12px "JetBrains Mono",monospace;color:var(--muted);padding-top:3px}.dl dd{margin:0;overflow-wrap:anywhere}
+.job{padding:18px 0;border-bottom:1px solid var(--line)}.job:last-child{border:0;padding-bottom:0}.job:first-of-type{padding-top:4px}
+.job .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.job .when{font:12.5px "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap}
+.job ul{margin:10px 0 0;padding-inline-start:18px;color:var(--muted);font-size:14.5px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:44px 0 28px;font-size:14px}
+.fc{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px}
+.fc b{display:block;font-size:13px;font-weight:500;margin-bottom:10px}
+.fc a{display:block;text-decoration:none;color:var(--muted);padding:3px 0}.fc a.logo{display:flex;color:var(--ink)}
+.copy{margin-top:36px;color:var(--muted);font-size:13px}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}.pc .xv{--s:150px}.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.uses>div:nth-child(2){border-inline-end:0}.uses>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:900px){.hero,.feat,.ab{grid-template-columns:minmax(0,1fr)}.feat .tx{border:0;border-bottom:1px solid var(--line)}
+.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.tracks>div:nth-child(2){border-inline-end:0}.tracks>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.sk .w2,.sk .w3,.sk .w4{grid-column:span 6}.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav .pill{display:none}.tabs a{padding:7px 10px}.logo span{display:none}
+.feat .xv{min-height:460px;--s:150px;--gap:calc(5px + var(--x) * .4px)}.pc .xv{--h:260px;--s:130px}.tracks,.uses{grid-template-columns:minmax(0,1fr)}.tracks>div,.uses>div{border-inline-end:0!important;border-bottom:1px solid var(--line)}
+.hb .chip,.hb .stat{grid-column:span 6}.kpis b{font-size:20px}table{font-size:13px}td,th{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.plate{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip"><a href="#about">Targeting Summer 2027 software engineering internships <span>→ get in touch</span></a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#projects"><i>ev</i><span>Emmanuel Velazquez</span></a>
+  <div class="tabs">
+    <a href="#projects" data-t="projects">Projects</a><a href="#skills" data-t="skills">Skills</a><a href="#about" data-t="about">About</a>
+  </div>
+  <a class="pill" href="mailto:emanvelaz80@icloud.com">Contact</a>
+</div></nav>
+
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1>Production web apps and edge-AI systems for real-world use.</h1>
+    <p class="lead">I'm Manny, a Computer Science student at CSU Chico and a full-stack developer intern at WestHaven Assisted Living. I work in C++, Python and JavaScript, building web apps people use every day and AI-assisted systems for senior care and home safety.</p>
+    <div class="cta"><a class="pill" href="#projects">View projects →</a><a class="pill ghost" href="https://github.com/manny-blip">GitHub</a><a class="pill ghost" href="http://www.linkedin.com/in/emmanuel-velasquez-403571340">LinkedIn</a></div>
+    <div class="meta"><span><b>B.S. Computer Science</b> · May 2028</span><span><b>CSU Chico</b></span><span>emanvelaz80@icloud.com</span></div>
+  </div>
+  <div class="bento hb">
+    <div class="card bell"><div class="lab"><span>P(μ−σ ≤ X ≤ μ+σ)</span><span>N(μ, σ²)</span></div><div class="big">68.27%</div><svg id="bell" viewBox="0 0 520 150" aria-label="Normal distribution curve"></svg></div>
+    <div class="card chip"><div class="lab"><span>Raspberry Pi AI HAT+ · 13 TOPS</span></div><svg viewBox="0 0 220 96" fill="none" stroke="currentColor" stroke-width="1" id="chipart"></svg></div>
+    <div class="card stat"><div class="lab"><span>admin_tasks.delta</span></div><div class="big">−40%</div><p class="mut" style="font-size:13.5px;margin-top:8px">Repetitive staff work removed by workflow automations at WestHaven.</p></div>
+  </div>
+</section>
+
+<section class="tracks">
+  <div><h3>Full-Stack</h3><div class="st">Python, JavaScript</div><div class="tp">Flask | Django | React | PostgreSQL | REST APIs</div></div>
+  <div><h3>Edge AI</h3><div class="st">Python</div><div class="tp">Computer vision | LiDAR | Raspberry Pi | On-device inference</div></div>
+  <div><h3>Systems</h3><div class="st">C++, C</div><div class="tp">Algorithms | Data structures | Debugging</div></div>
+  <div class="dim"><h3>Quant Dev <span class="badge">Coming soon</span></h3><div class="st">C++, Python</div><div class="tp">Probability | Statistics | Low-latency code</div></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="panel" id="p-projects">
+  <div class="ph"><h2>Projects</h2><p class="mut">Each build is drawn as an exploded view. Drag the slider or hover a part to inspect it.</p></div>
+  <article class="card feat">
+    <div class="tx">
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge g">Featured</span><span class="badge n">v2 · MVP in progress</span></div>
+      <h2 style="font-size:clamp(24px,2.6vw,32px)">Safety Home Assistant</h2>
+      <p class="mut">A camera and LiDAR detection device for the home. It maps rooms in 3D, tracks people, sees in the dark, and runs its AI on the device, so footage stays in the house.</p>
+      <div class="callout"><span class="badge n">New</span><span><b>Redesigned for lower cost.</b> <span class="mut">The new build runs on a Raspberry Pi 5 with the 13 TOPS AI HAT+, in place of the original hardware.</span></span></div>
+      <ul class="legend" id="lg-cam"></ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Computer vision</span><span class="tag">LiDAR</span><span class="tag">Raspberry Pi 5</span><span class="tag">Edge AI</span></div>
+    </div>
+    <div class="xv" id="x-cam"><div class="stage"></div>
+      <div class="ctl"><span>assembled</span><input type="range" min="0" max="100" value="0" aria-label="Explode the device"><span>exploded</span><button type="button">Explode</button></div></div>
+  </article>
+  <div class="uses">
+    <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 13 14 5l10 8v10H4z"/><path d="M11 23v-6h6v6"/></svg><h3>Home safety</h3><p>Intruder detection and emergency sensing, including house fires.</p></div>
+    <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="14" cy="7" r="3"/><path d="M14 10v8M9 14h10M10 26l4-8 4 8"/></svg><h3>Elderly care</h3><p>Watches for falls and emergencies so help can come sooner.</p></div>
+    <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M11 8V4h6v4M11 20v4h6v-4M4 12v4M24 12v4"/></svg><h3>Deaf and blind users</h3><p>A vibrating bracelet alerts the wearer when an intruder is detected.</p></div>
+    <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 10 10l6 8 4-5 4 9z"/><circle cx="20" cy="6" r="2"/></svg><h3>Room modeling and more</h3><p>3D room maps, item-detection reminders, pet health checks and a standard AI assistant.</p></div>
+  </div>
+
+  <div class="pgrid">
+    <article class="card pc">
+      <div class="xv" id="x-swp"><div class="stage"></div><div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Explode Sweepdle"><button type="button">Explode</button></div></div>
+      <div class="bd">
+        <div class="lab"><span>Flask · PostgreSQL · Bootstrap</span></div>
+        <h3>Sweepdle</h3>
+        <p class="mut" style="font-size:14.5px">A daily competitive Minesweeper web app. A Flask backend with REST APIs and PostgreSQL handles accounts, puzzles and stats.</p>
+        <ul><li>PostgreSQL schema for users, puzzles, results and leaderboard rankings</li><li>Progressive daily difficulty, guest play, streaks and completion-time stats</li></ul>
+        <div class="kpis"><div><b>20+</b><small>daily players in testing</small></div><div><b>1/day</b><small>new puzzle, rising difficulty</small></div></div>
+      </div>
+    </article>
+    <article class="card pc">
+      <div class="xv" id="x-web"><div class="stage"></div><div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Explode website"><button type="button">Explode</button></div></div>
+      <div class="bd">
+        <div class="lab"><span>JavaScript · HTML/CSS · APIs</span></div>
+        <h3>WestHaven Website &amp; Lead Platform</h3>
+        <p class="mut" style="font-size:14.5px">A production marketing website for an assisted-living facility, with tools for prospective-resident leads and admin workflows, and an embedded AI chatbot.</p>
+        <div class="kpis"><div><b>~+50%</b><small>monthly lead form submissions</small></div><div><b>~−20%</b><small>repetitive phone inquiries (est.)</small></div></div>
+      </div>
+    </article>
+    <article class="card pc">
+      <div class="xv" id="x-app"><div class="stage"></div><div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Explode app stack"><button type="button">Explode</button></div></div>
+      <div class="bd">
+        <div class="lab"><span>JavaScript · Python · PostgreSQL</span></div>
+        <h3>WestHaven Internal Apps</h3>
+        <p class="mut" style="font-size:14.5px">Two internal full-stack web apps for resident records, scheduling, incident tracking, maintenance requests and care documentation.</p>
+        <div class="kpis"><div><b>50+</b><small>staff use them daily</small></div><div><b>−40%</b><small>repetitive admin tasks</small></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="panel" id="p-skills">
+  <div class="ph"><h2>Skills</h2><p class="mut">What I use, and where I've used it.</p></div>
+  <div class="bento sk">
+    <div class="card w2"><h3>Languages</h3><div class="tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div></div>
+    <div class="card w2"><h3>Web &amp; data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">REST APIs</span><span class="tag">Flask</span><span class="tag">Django</span><span class="tag">React</span><span class="tag">Bootstrap</span></div></div>
+    <div class="card w2"><h3>Edge AI &amp; tools</h3><div class="tags"><span class="tag">Computer vision</span><span class="tag">LiDAR</span><span class="tag">Raspberry Pi</span><span class="tag">Git/GitHub</span><span class="tag">Docker</span><span class="tag">VS Code</span></div></div>
+    <div class="card w4" style="padding:0"><table class="stack"><thead><tr><th>Skill</th><th>Where I've used it</th></tr></thead><tbody>
+      <tr><td>Python · Flask</td><td>REST backend for accounts, puzzles and stats<em>Sweepdle · WestHaven internal apps</em></td></tr>
+      <tr><td>PostgreSQL</td><td>Users, puzzles, results, leaderboards; resident records<em>Sweepdle · WestHaven internal apps</em></td></tr>
+      <tr><td>JavaScript · HTML/CSS</td><td>Production marketing site and app frontends<em>WestHaven website · internal apps</em></td></tr>
+      <tr><td>Computer vision · LiDAR</td><td>On-device detection and 3D room mapping<em>Safety Home Assistant</em></td></tr>
+      <tr><td>Automation</td><td>Workflows that cut repetitive admin work by 40%<em>WestHaven Assisted Living</em></td></tr>
+    </tbody></table></div>
+    <div class="card w2"><h3>Leaderboard query</h3><p class="mut" style="font-size:13px;margin-bottom:10px">Sketch of the Sweepdle ranking idea</p>
+<pre><span class="c1">SELECT</span> u.name, r.time_ms
+<span class="c1">FROM</span> results r
+<span class="c1">JOIN</span> users u <span class="c1">USING</span> (user_id)
+<span class="c1">WHERE</span> r.puzzle_date = <span class="c2">CURRENT_DATE</span>
+<span class="c1">ORDER BY</span> r.time_ms
+<span class="c1">LIMIT</span> <span class="c3">10</span>;</pre></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="panel" id="p-about">
+  <div class="ph"><h2>About</h2></div>
+  <div class="ab">
+    <div class="card">
+      <h3 style="margin-bottom:12px">Hi, I'm Manny.</h3>
+      <p class="mut">I'm a Computer Science student at CSU Chico, graduating in 2028, and I'm looking for a software engineering internship for Summer 2027.</p>
+      <p class="mut">At WestHaven Assisted Living I build the web apps that staff use to run resident care. Outside work, I build AI systems for real problems, like a home device that watches out for elderly, deaf and blind residents. In the long run, I'm working toward quantitative development.</p>
+      <dl class="dl"><dt>Email</dt><dd><a href="mailto:emanvelaz80@icloud.com">emanvelaz80@icloud.com</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/manny-blip">github.com/manny-blip</a></dd>
+        <dt>LinkedIn</dt><dd><a href="http://www.linkedin.com/in/emmanuel-velasquez-403571340">emmanuel-velasquez-403571340</a></dd></dl>
+    </div>
+    <div class="card">
+      <div class="lab" style="margin-bottom:6px"><span>experience</span></div>
+      <div class="job"><div class="hd"><h3>Full Stack Developer Intern · WestHaven Assisted Living</h3><span class="when">Dec 2025 – Present</span></div>
+        <ul><li>Built and maintain 2 internal full-stack web apps (HTML/CSS/JavaScript + Python/PostgreSQL) used daily by 50+ staff for resident records, scheduling and incident tracking.</li><li>Developed frontend, API and database features for incident reporting, maintenance requests and care documentation.</li><li>Designed workflow automations that cut repetitive administrative tasks by 40%.</li><li>Improved usability and kept workflows secure and access-controlled, reducing scheduling errors by 15%.</li></ul></div>
+      <div class="job"><div class="hd"><h3>IT Consulting Intern · Matson &amp; Isom Technology Consulting</h3><span class="when">Aug 2023 – May 2024</span></div>
+        <ul><li>Documented how consultants generate project leads, define team roles and use frequent check-ins to keep client projects moving.</li><li>Observed team and client meetings on communication, project planning and technical decisions.</li></ul></div>
+      <div class="job"><div class="hd"><h3>B.S. Computer Science · California State University, Chico</h3><span class="when">May 2028</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fc">
+    <div><a class="logo" href="#projects"><i>ev</i>Emmanuel Velazquez</a><p class="mut" style="margin-top:10px;font-size:13.5px">Full-stack · Edge AI · Systems</p></div>
+    <div><b>Portfolio</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a></div>
+    <div><b>Elsewhere</b><a href="https://github.com/manny-blip">GitHub</a><a href="http://www.linkedin.com/in/emmanuel-velasquez-403571340">LinkedIn</a></div>
+    <div><b>Contact</b><a href="mailto:emanvelaz80@icloud.com">emanvelaz80@icloud.com</a></div>
+  </div>
+  <p class="copy">© 2026 Emmanuel Velazquez. All rights reserved.</p>
+</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const names=['projects','skills','about'];
+const route=()=>{let h=location.hash.slice(1);if(!names.includes(h))h='projects';
+  names.forEach(n=>{$('#p-'+n).classList.toggle('on',n===h);const a=$(`.tabs a[data-t=${n}]`);n===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});};
+addEventListener('hashchange',route);route();
+
+/* bell curve */
+{const bell=$('#bell'),W=520,b=128,pts=[];for(let i=0;i<=120;i++){const x=i/120*W,z=(x-W/2)/(W/7);pts.push([x,b-110*Math.exp(-(z**2)/2)])}
+const s1=W/2-W/7,s2=W/2+W/7,fill=pts.filter(p=>p[0]>=s1&&p[0]<=s2);
+bell.innerHTML=`<path d="M${s1},${b} L${fill.map(p=>p.join(',')).join(' L')} L${s2},${b}Z" fill="var(--soft)"/>
+<path d="M${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L')}" fill="none" stroke="var(--ink)" stroke-width="1.25"/><line x1="0" y1="${b}" x2="${W}" y2="${b}" stroke="var(--line2)"/>
+${[-2,-1,0,1,2].map(k=>{const x=W/2+k*W/7;return `<line x1="${x}" y1="${b}" x2="${x}" y2="${k?b-6:18}" stroke="var(--line2)" ${k?'':'stroke-dasharray="3 3"'}/><text x="${x}" y="${b+16}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="var(--muted)">${k===0?'μ':(k>0?'+':'−')+(Math.abs(k)>1?Math.abs(k):'')+'σ'}</text>`}).join('')}`;}
+
+/* chip line art */
+{let p='<rect x="80" y="18" width="60" height="60" rx="4"/><rect x="94" y="32" width="32" height="32" rx="2" stroke-dasharray="2 2"/>';
+for(let i=0;i<6;i++){const o=24+i*9.5;p+=`<path d="M${86+i*9.5} 18v-10M${86+i*9.5} 78v10M80 ${o}h-12M140 ${o}h12"/>`}
+p+='<path d="M68 33H20v-20M68 52H8M152 43h60M152 62h40v24M110 88v8"/><circle cx="20" cy="11" r="2.5"/><circle cx="192" cy="88" r="2.5"/>';
+$('#chipart').innerHTML=p;}
+
+/* plate art */
+const sv=b=>`<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">${b}</svg>`;
+const T=(x,y,t,s=10)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="JetBrains Mono" font-size="${s}" fill="currentColor" stroke="none">${t}</text>`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const screws='<circle cx="22" cy="22" r="4"/><circle cx="178" cy="22" r="4"/><circle cx="22" cy="178" r="4"/><circle cx="178" cy="178" r="4"/>';
+const header=(x,y,n)=>rep(n,i=>`<circle cx="${x+i*6}" cy="${y}" r="1.4"/><circle cx="${x+i*6}" cy="${y+6}" r="1.4"/>`);
+const art={
+ lid:sv('<rect x="10" y="10" width="180" height="180" rx="16"/><rect x="24" y="24" width="152" height="152" rx="10" stroke-dasharray="3 4"/>'+screws+'<path d="M40 60l30-30M40 90l60-60" stroke-width=".6"/>'+T(100,170,'IP65 · 8×6×3 in')),
+ lidar:sv('<rect x="44" y="64" width="112" height="112" rx="10"/><circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="20"/><rect x="88" y="90" width="24" height="10" rx="2"/>'+rep(5,i=>`<path d="M${100-60-i*6} ${100-30-i*10}a${70+i*8} ${70+i*8} 0 0 1 ${120+i*12} 0" stroke-dasharray="2 4" stroke-width=".7"/>`)+T(100,168,'4D LiDAR L1')),
+ cam:sv('<rect x="22" y="56" width="70" height="70" rx="4"/><circle cx="57" cy="91" r="20"/><circle cx="57" cy="91" r="11"/><circle cx="57" cy="91" r="4"/><circle cx="28" cy="62" r="2"/><circle cx="86" cy="62" r="2"/><path d="M42 126v40h30v-40"/>'+rep(6,i=>`<path d="M${46+i*5} 132v30" stroke-width=".6"/>`)+'<circle cx="140" cy="91" r="40"/>'+[[140,91],[140,71],[140,111],[122,81],[158,81],[122,101],[158,101],[125,64],[155,64],[125,118],[155,118]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5"/>`).join('')+T(57,48,'NoIR Wide',9)+T(140,148,'850 nm IR',9)),
+ hat:sv('<rect x="14" y="30" width="172" height="140" rx="8"/>'+header(40,40,20)+'<rect x="70" y="80" width="56" height="56" rx="3"/>'+rep(6,i=>`<path d="M${76+i*9} 80v-6M${76+i*9} 136v6M70 ${86+i*9}h-6M126 ${86+i*9}h6"/>`)+T(98,112,'13 TOPS')+'<rect x="146" y="70" width="28" height="80" rx="3" stroke-dasharray="2 2"/><circle cx="24" cy="40" r="3"/><circle cx="176" cy="160" r="3"/>'),
+ cooler:sv('<rect x="14" y="30" width="172" height="140" rx="8" stroke-dasharray="3 3"/><rect x="40" y="50" width="120" height="100" rx="6"/>'+rep(9,i=>`<path d="M${50+i*12} 56v88" stroke-width=".6"/>`)+'<circle cx="100" cy="100" r="30" fill="var(--card)"/><circle cx="100" cy="100" r="6"/>'+rep(7,i=>{const a=i*51.4*Math.PI/180;return `<path d="M${100+7*Math.cos(a)} ${100+7*Math.sin(a)}Q${100+22*Math.cos(a+.6)} ${100+22*Math.sin(a+.6)} ${100+27*Math.cos(a+.2)} ${100+27*Math.sin(a+.2)}"/>`})),
+ pi:sv('<rect x="14" y="30" width="172" height="140" rx="8"/>'+header(40,40,20)+'<rect x="56" y="82" width="40" height="40" rx="3"/>'+T(76,106,'BCM',9)+'<rect x="104" y="86" width="22" height="30" rx="2"/>'+T(115,132,'8GB',8)+'<rect x="150" y="62" width="40" height="26" rx="2"/><rect x="150" y="96" width="40" height="26" rx="2"/><rect x="150" y="130" width="40" height="30" rx="2"/><rect x="30" y="160" width="16" height="12" rx="2"/><rect x="60" y="164" width="12" height="8" rx="2"/><rect x="80" y="164" width="12" height="8" rx="2"/><rect x="2" y="88" width="16" height="22" rx="2" stroke-dasharray="2 2"/>'+T(10,124,'SD',7)+'<circle cx="24" cy="40" r="3"/><circle cx="176" cy="160" r="3"/>'),
+ power:sv('<rect x="22" y="40" width="64" height="80" rx="8"/>'+T(54,84,'27W')+'<path d="M54 120v30q0 20 20 20h60q20 0 20-20V60"/><rect x="146" y="44" width="16" height="16" rx="4"/>'+T(54,58,'USB-C',8)+'<path d="M100 30h70M100 38h70" stroke-dasharray="1 2"/>'+T(135,24,'15→22 pin',8)+'<rect x="108" y="96" width="20" height="28" rx="2"/>'+T(118,140,'μSD',8)),
+ base:sv('<rect x="10" y="10" width="180" height="180" rx="16"/>'+screws+'<circle cx="60" cy="60" r="6"/><circle cx="140" cy="60" r="6"/><circle cx="60" cy="140" r="6"/><circle cx="140" cy="140" r="6"/><circle cx="100" cy="186" r="8"/>'+rep(5,i=>`<rect x="78" y="${84+i*7}" width="44" height="3" rx="1.5"/>`)),
+ grid:sv('<rect x="20" y="20" width="160" height="160" rx="6"/>'+rep(7,i=>`<path d="M${20+(i+1)*20} 20v160M20 ${20+(i+1)*20}h160" stroke-width=".6"/>`)+[[50,70,'1'],[70,70,'2'],[90,110,'1'],[130,50,'3'],[110,150,'1'],[150,130,'2']].map(p=>T(p[0],p[1]+4,p[2],11)).join('')+'<path d="M127 106v-14l10 4-10 4"/><path d="M47 146v-14l10 4-10 4"/>'),
+ swapi:sv(T(100,40,'Flask · REST',11)+'<text font-family="JetBrains Mono" font-size="10.5" fill="currentColor" stroke="none"><tspan x="26" y="74">GET  /puzzle</tspan><tspan x="26" y="102">POST /result</tspan><tspan x="26" y="130">GET  /leaderboard</tspan><tspan x="26" y="158">GET  /stats</tspan></text><path d="M20 84h160M20 112h160M20 140h160" stroke-dasharray="2 3"/>'),
+ db:sv('<ellipse cx="100" cy="52" rx="56" ry="16"/><path d="M44 52v96c0 9 25 16 56 16s56-7 56-16V52"/><path d="M44 84c0 9 25 16 56 16s56-7 56-16M44 116c0 9 25 16 56 16s56-7 56-16"/>'+T(100,186,'PostgreSQL')),
+ site:sv('<rect x="16" y="20" width="168" height="160" rx="8"/><path d="M16 40h168"/><circle cx="28" cy="30" r="3"/><circle cx="38" cy="30" r="3"/><rect x="28" y="52" width="144" height="50" rx="4"/><path d="M40 70h70M40 82h50"/><rect x="40" y="88" width="34" height="8" rx="4"/><rect x="28" y="112" width="68" height="56" rx="4"/><rect x="104" y="112" width="68" height="56" rx="4"/>'),
+ chat:sv('<rect x="20" y="24" width="160" height="152" rx="12"/><rect x="34" y="42" width="96" height="24" rx="12"/><rect x="70" y="76" width="96" height="24" rx="12"/><rect x="34" y="110" width="110" height="24" rx="12"/><rect x="34" y="146" width="132" height="20" rx="10" stroke-dasharray="2 2"/>'+T(100,58,'AI chatbot',9)),
+ leads:sv('<rect x="30" y="20" width="140" height="160" rx="8"/>'+rep(4,i=>`<rect x="46" y="${40+i*26}" width="108" height="16" rx="4"/>`)+'<rect x="46" y="148" width="60" height="18" rx="9"/>'+T(100,36,'Lead form',9)),
+ ui:sv('<rect x="16" y="24" width="168" height="152" rx="8"/><path d="M16 44h168"/><circle cx="28" cy="34" r="3"/><circle cx="38" cy="34" r="3"/><rect x="28" y="56" width="40" height="108" rx="3"/><rect x="78" y="56" width="94" height="44" rx="3"/><path d="M86 90l14-12 14 6 14-14 14 10 22-10"/><rect x="78" y="108" width="44" height="56" rx="3"/><rect x="128" y="108" width="44" height="56" rx="3"/><path d="M34 68h28M34 80h22M34 92h26"/>'),
+ api:sv(T(100,40,'Python API',11)+'<text font-family="JetBrains Mono" font-size="10.5" fill="currentColor" stroke="none"><tspan x="26" y="74">records</tspan><tspan x="26" y="102">scheduling</tspan><tspan x="26" y="130">incidents</tspan><tspan x="26" y="158">maintenance</tspan></text><path d="M20 84h160M20 112h160M20 140h160" stroke-dasharray="2 3"/><path d="M160 70l8-4-8-4M160 98l8-4-8-4M160 126l8-4-8-4M160 154l8-4-8-4"/>')
+};
+const sets={
+ cam:[['IP65 enclosure lid','Clear 8×6×3 in junction box, weatherproof','lid'],['Unitree 4D LiDAR L1 (PM)','3D room mapping and presence tracking','lidar'],['Camera Module 3 NoIR Wide + 850 nm IR','Wide-angle vision that works in the dark','cam'],['Raspberry Pi AI HAT+ (13 TOPS)','Runs detection models on the device','hat'],['Raspberry Pi Active Cooler','Keeps the Pi stable under load','cooler'],['Raspberry Pi 5 (8 GB)','Main computer; high-endurance microSD','pi'],['Power and cabling','27 W USB-C supply, 15→22 pin camera cable','power'],['Enclosure base','Mounts, standoffs and cable entry','base']],
+ swp:[['Game board','Daily Minesweeper puzzle','grid'],['Flask REST API','Accounts, puzzles and stats','swapi'],['PostgreSQL','Users, results and leaderboards','db']],
+ web:[['Marketing site','Production site for prospective residents','site'],['AI chatbot','Answers common questions','chat'],['Lead capture','Forms that feed admin workflows','leads']],
+ app:[['Frontend UI','Dashboards, forms and portals','ui'],['Backend API','Python endpoints for daily operations','api'],['PostgreSQL','Resident and operations data','db']]
+};
+const build=key=>{const box=$('#x-'+key),st=$('.stage',box),L=sets[key],n=L.length,card=box.parentElement;
+  st.innerHTML=L.map((l,i)=>`<div class="plate" data-i="${i}" style="--z:${(n-1)/2-i}" title="${l[0]} — ${l[1]}"><span class="n">${String(i+1).padStart(2,'0')}</span>${art[l[2]]}</div>`).join('');
+  const lg=$('#lg-'+key);if(lg)lg.innerHTML=L.map((l,i)=>`<li data-i="${i}" tabindex="0"><span>${String(i+1).padStart(2,'0')}</span>${l[0]}<small>${l[1]}</small></li>`).join('');
+  const hot=i=>card.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('hot',e.dataset.i==i));
+  card.querySelectorAll('[data-i]').forEach(e=>{e.addEventListener('mouseenter',()=>hot(e.dataset.i));e.addEventListener('mouseleave',()=>hot(-1));e.addEventListener('click',()=>hot(e.dataset.i));e.addEventListener('focus',()=>hot(e.dataset.i))});
+  const r=$('input',box),btn=$('button',box);
+  const set=v=>{r.value=v;box.style.setProperty('--x',v);btn.textContent=v>50?'Assemble':'Explode'};
+  r.addEventListener('input',()=>set(+r.value));btn.addEventListener('click',()=>set(+r.value>50?0:100));
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>set(75),250);io.disconnect()}},{threshold:.35});io.observe(box);
+};
+['cam','swp','web','app'].forEach(build);
+}
+</script>
+</body>
+</html>
