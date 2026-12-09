@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emmanuel Velazquez — Portfolio</title>
+<title>Emmanuel Velazquez</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='JetBrains Mono,ui-monospace,Menlo,Consolas,monospace' font-weight='500' font-size='15' fill='%23ffffff'%3Eev%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,10 +19,12 @@
 --bg:light-dark(#FAFAFA,#0A0A0B);--card:light-dark(#FFFFFF,#111113);--ink:light-dark(#111111,#F4F4F5);
 --muted:light-dark(#71717A,#A1A1AA);--line:light-dark(#E4E4E7,#27272A);--line2:light-dark(#D4D4D8,#3F3F46);
 --soft:light-dark(#F4F4F5,#18181B);--btn:light-dark(#111111,#FAFAFA);--btnInk:light-dark(#FFFFFF,#111111);
---k1:light-dark(#7C3AED,#C4B5FD);--k2:light-dark(#0369A1,#7DD3FC);--k3:light-dark(#B45309,#FCD34D);--k4:light-dark(#15803D,#86EFAC)}
+--k1:light-dark(#7C3AED,#C4B5FD);--k2:light-dark(#0369A1,#7DD3FC);--k3:light-dark(#B45309,#FCD34D);--k4:light-dark(#15803D,#86EFAC);--tan:light-dark(#C4AC82,#7A6748)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:88px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -35,34 +39,61 @@ nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
 .logo i{width:22px;height:22px;border-radius:6px;background:var(--btn);color:var(--btnInk);display:grid;place-items:center;font:500 11px "JetBrains Mono",monospace;font-style:normal;flex:none}
 .tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .tabs a{text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;color:var(--muted);min-height:34px}
-.tabs a[aria-current=page]{background:var(--soft);color:var(--ink);font-weight:500}
+.tabs a{border:1px solid transparent;transition:color .15s,border-color .15s,background-color .15s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--soft);color:var(--ink);font-weight:500;border-color:var(--line2)}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:9999px;padding:11px 20px;font:500 14.5px Geist,sans-serif;text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--btnInk);cursor:pointer;min-height:44px}
 .pill.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
 .pill:focus-visible,.tabs a:focus-visible,button:focus-visible,input:focus-visible,.legend li:focus-visible{outline:2px solid var(--k2);outline-offset:2px}
 nav .pill{padding:8px 16px;min-height:36px}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(40px,6vw,88px) 0 40px;align-items:center}
-.hero p.lead{font-size:18px;color:var(--muted);margin:20px 0 28px;max-width:34em}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);padding:clamp(64px,8vw,120px) 0 clamp(96px,9vw,120px);align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;font:500 12px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:24px}
+.eyebrow::after{content:"";width:40px;height:1px;background:var(--line2)}
+.hero p.lead{font-size:18px;color:var(--muted);margin:28px 0 40px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.meta{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .meta b{color:var(--ink);font-weight:500}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.hb .bell{grid-column:span 6;padding:18px 20px 8px}
-.hb .chip,.hb .stat{grid-column:span 3;padding:18px 20px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.hb .bell{grid-column:span 6;padding:22px 24px 10px}
+.hb .mx,.hb .tl{grid-column:span 6;padding:22px 24px}
+.hb .chip,.hb .stat{grid-column:span 3;padding:22px 24px}
+.stat p{font-size:13.5px;margin-top:10px;color:var(--muted)}
+/* skills hero: skill × build matrix */
+.mx table{margin-top:14px;font:12px "JetBrains Mono",monospace;table-layout:fixed}
+.mx th,.mx td{padding:8px 0;text-align:center;font:inherit}
+.mx th{color:var(--muted)}
+.mx th:first-child,.mx td:first-child{text-align:start;width:38%;color:var(--ink)}
+.mx tbody tr:last-child td{border-bottom:0}
+.d{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid var(--line2);vertical-align:middle}
+.d.on{background:var(--ink);border-color:var(--ink)}
+.key{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font:11px/1.6 "JetBrains Mono",monospace;color:var(--muted)}
+/* about hero: timeline */
+.tl .rows{margin-top:16px;display:grid;gap:14px}
+.tl .r span{display:block;font:12px "JetBrains Mono",monospace;margin-bottom:6px}
+.tk{position:relative;height:14px;border:1px solid var(--line);border-radius:4px;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100% / 6) 100%}
+.tk i{position:absolute;top:3px;height:6px;left:var(--a);width:calc(var(--b) - var(--a));border-radius:3px;background:var(--ink)}
+.tk i.tgt{background:transparent;border:1px dashed var(--ink);top:2px;height:8px}
+.tk i.pt{width:8px;height:8px;top:2px;border-radius:50%;transform:translateX(-50%)}
+.axis{position:relative;height:16px;margin-top:8px;font:11px "JetBrains Mono",monospace;color:var(--muted)}
+.axis span{position:absolute;left:var(--p);transform:translateX(-50%)}
+.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
 .lab{font:500 12px "JetBrains Mono",monospace;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .big{font-size:clamp(34px,4vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:10px}
 .bell svg{width:100%;height:auto;display:block}
 .chip svg{width:100%;height:96px;display:block;margin-top:8px;color:var(--muted)}
-.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin-bottom:56px}
-.tracks>div{padding:22px;border-inline-end:1px solid var(--line)}.tracks>div:last-child{border:0}
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:clamp(96px,10vw,128px)}
+.tracks>div{padding:26px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .tracks .st{font:12.5px "JetBrains Mono",monospace;color:var(--ink);margin:8px 0 10px}
 .tracks .tp{font-size:14px;color:var(--muted)}
 .badge{display:inline-block;font:500 11px "JetBrains Mono",monospace;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);vertical-align:2px}
 .badge.g{border-color:transparent;background:linear-gradient(90deg,color-mix(in srgb,var(--k1) 16%,transparent),color-mix(in srgb,var(--k2) 16%,transparent));color:var(--ink)}
 .badge.n{border-color:transparent;background:color-mix(in srgb,var(--k4) 14%,transparent);color:var(--ink)}
 .dim{opacity:.55}
-.panel{display:none;padding-bottom:72px}.panel.on{display:block}
-.ph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.panel{display:none;padding-bottom:clamp(96px,10vw,128px)}.panel.on{display:block}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.sep{display:flex;justify-content:space-between;gap:16px;margin:clamp(80px,9vw,112px) 0 32px;padding-top:20px;border-top:1px solid var(--line);font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.idx{font:500 12px "JetBrains Mono",monospace;color:var(--muted);margin-inline-start:auto}
 .ph p{max-width:36em}
 /* exploded view */
 .feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
@@ -87,11 +118,11 @@ nav .pill{padding:8px 16px;min-height:36px}
 .callout b{font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font:12px "JetBrains Mono",monospace;padding:4px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
-.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:12px;overflow:hidden}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:20px;overflow:hidden}
 .uses>div{padding:18px 20px;border-inline-end:1px solid var(--line)}.uses>div:last-child{border:0}
 .uses h3{font-size:15.5px;margin:8px 0 6px}.uses p{font-size:14px;color:var(--muted);line-height:1.5}
 .uses svg{width:28px;height:28px;color:var(--ink)}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .pc{display:flex;flex-direction:column}
 .pc .xv{--h:280px;--s:140px;border-bottom:1px solid var(--line)}
 .pc .bd{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -102,7 +133,7 @@ nav .pill{padding:8px 16px;min-height:36px}
 pre{margin:0;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:12.5px/1.65 "JetBrains Mono",monospace}
 .c1{color:var(--k1)}.c2{color:var(--k2)}.c3{color:var(--k3)}.c4{color:var(--muted)}.c5{color:var(--k4)}
 /* skills */
-.sk .card{padding:22px}
+.sk .card{padding:26px}
 .sk .w2{grid-column:span 2}.sk .w3{grid-column:span 3}.sk .w4{grid-column:span 4}
 .sk h3{margin-bottom:12px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -111,8 +142,8 @@ td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td em{display:block;font-style:normal;color:var(--muted);font-size:13px}
 /* about */
-.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
-.ab .card{padding:24px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px}
+.ab .card{padding:28px}
 .ab p+p{margin-top:12px}
 .dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:14.5px;margin-top:16px}
 .dl dt{font:12px "JetBrains Mono",monospace;color:var(--muted);padding-top:3px}.dl dd{margin:0;overflow-wrap:anywhere}
@@ -120,59 +151,136 @@ td em{display:block;font-style:normal;color:var(--muted);font-size:13px}
 .job .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .job .when{font:12.5px "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap}
 .job ul{margin:10px 0 0;padding-inline-start:18px;color:var(--muted);font-size:14.5px}
-footer{border-top:1px solid var(--line);background:var(--card);padding:44px 0 28px;font-size:14px}
-.fc{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:clamp(64px,7vw,88px) 0 36px;font-size:14px}
+.fc{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
 .fc b{display:block;font-size:13px;font-weight:500;margin-bottom:10px}
 .fc a{display:block;text-decoration:none;color:var(--muted);padding:3px 0}.fc a.logo{display:flex;color:var(--ink)}
-.copy{margin-top:36px;color:var(--muted);font-size:13px}
-@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}.pc .xv{--s:150px}.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.uses>div:nth-child(2){border-inline-end:0}.uses>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.copy{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+/* scroll reveal: opacity + 10px settle, once, no stagger */
+.rv{transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+.js .rv:not(.in){opacity:0;transform:translate3d(0,10px,0)}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr);gap:40px}.pc .xv{--s:150px}.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.uses>div:nth-child(2){border-inline-end:0}.uses>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* home: name, status, portrait over a tan dot field that fades on the diagonal */
+.home{position:relative;isolation:isolate;min-height:calc(100svh - 104px);grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.home::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;margin-left:-50vw;
+  background-image:radial-gradient(circle,var(--tan) 1.3px,transparent 1.8px);background-size:22px 22px;background-position:center;
+  -webkit-mask-image:linear-gradient(225deg,#000 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.12) 58%,transparent 78%);mask-image:linear-gradient(225deg,#000 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.12) 58%,transparent 78%)}
+.name{font-size:clamp(52px,9vw,112px);letter-spacing:-.045em;line-height:.95}
+.seek{display:inline-flex;align-items:center;gap:10px;margin:36px 0 40px;padding:9px 16px;border:1px solid var(--line2);border-radius:999px;background:var(--card);font:500 13px "JetBrains Mono",monospace}
+.seek i{width:7px;height:7px;border-radius:50%;background:var(--k4);flex:none}
+.portrait{margin:0;justify-self:end;width:min(100%,400px)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.portrait figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font:12px "JetBrains Mono",monospace;color:var(--muted)}
+@media(max-width:900px){.home{min-height:0}.portrait{justify-self:start;width:min(100%,340px)}}
 @media(max-width:900px){.hero,.feat,.ab{grid-template-columns:minmax(0,1fr)}.feat .tx{border:0;border-bottom:1px solid var(--line)}
-.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.tracks>div:nth-child(2){border-inline-end:0}.tracks>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sk .w2,.sk .w3,.sk .w4{grid-column:span 6}.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){nav .pill{display:none}.tabs a{padding:7px 10px}.logo span{display:none}
-.feat .xv{min-height:460px;--s:150px;--gap:calc(5px + var(--x) * .4px)}.pc .xv{--h:260px;--s:130px}.tracks,.uses{grid-template-columns:minmax(0,1fr)}.tracks>div,.uses>div{border-inline-end:0!important;border-bottom:1px solid var(--line)}
+.feat .xv{min-height:460px;--s:150px;--gap:calc(5px + var(--x) * .4px)}.pc .xv{--h:260px;--s:130px}.tracks,.uses{grid-template-columns:minmax(0,1fr)}.tracks{gap:16px}.uses>div{border-inline-end:0!important;border-bottom:1px solid var(--line)}.uses>div:last-child{border-bottom:0}
 .hb .chip,.hb .stat{grid-column:span 6}.kpis b{font-size:20px}table{font-size:13px}td,th{padding:10px 8px}}
-@media(prefers-reduced-motion:reduce){.plate{transition:none}}
+@media(prefers-reduced-motion:reduce){.plate,.rv,.tabs a{transition:none}.js .rv:not(.in){opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="strip"><a href="#about">Targeting Summer 2027 software engineering internships <span>→ get in touch</span></a></div>
 <nav><div class="wrap">
-  <a class="logo" href="#projects"><i>ev</i><span>Emmanuel Velazquez</span></a>
+  <a class="logo" href="#home"><i>ev</i><span>Emmanuel Velazquez</span></a>
   <div class="tabs">
-    <a href="#projects" data-t="projects">Projects</a><a href="#skills" data-t="skills">Skills</a><a href="#about" data-t="about">About</a>
+    <a href="#home" data-t="home">Home</a><a href="#projects" data-t="projects">Projects</a><a href="#skills" data-t="skills">Skills</a><a href="#about" data-t="about">About</a>
   </div>
   <a class="pill" href="mailto:emanvelaz80@icloud.com">Contact</a>
 </div></nav>
 
 <main class="wrap">
-<section class="hero">
-  <div>
+<!-- HEROES: one per tab, swapped by the router below -->
+<section class="hero home" data-hero="home">
+  <div class="rv">
+    <div class="eyebrow">Computer Science · CSU Chico</div>
+    <h1 class="name">Emmanuel<br>Velazquez</h1>
+    <p class="seek"><i aria-hidden="true"></i>Seeking SWE internship · Summer 2027</p>
+    <div class="cta"><a class="pill" href="#projects">View projects →</a><a class="pill ghost" href="#about">About me</a></div>
+  </div>
+  <figure class="portrait rv"><img src="manny.jpg" alt="Portrait of Emmanuel Velazquez" width="800" height="1000"><figcaption><span>fig. 01</span><span>Full-stack · Edge AI · Systems</span></figcaption></figure>
+</section>
+
+<section class="hero" data-hero="projects" hidden>
+  <div class="rv">
+    <div class="eyebrow">01 / Projects</div>
     <h1>Production web apps and edge-AI systems for real-world use.</h1>
     <p class="lead">I'm Manny, a Computer Science student at CSU Chico and a full-stack developer intern at WestHaven Assisted Living. I work in C++, Python and JavaScript, building web apps people use every day and AI-assisted systems for senior care and home safety.</p>
-    <div class="cta"><a class="pill" href="#projects">View projects →</a><a class="pill ghost" href="https://github.com/manny-blip">GitHub</a><a class="pill ghost" href="http://www.linkedin.com/in/emmanuel-velasquez-403571340">LinkedIn</a></div>
+    <div class="cta"><a class="pill" href="#projects" data-jump="p-projects">View projects ↓</a><a class="pill ghost" href="https://github.com/manny-blip">GitHub</a><a class="pill ghost" href="http://www.linkedin.com/in/emmanuel-velasquez-403571340">LinkedIn</a></div>
     <div class="meta"><span><b>B.S. Computer Science</b> · May 2028</span><span><b>CSU Chico</b></span><span>emanvelaz80@icloud.com</span></div>
   </div>
-  <div class="bento hb">
+  <div class="bento hb rv">
     <div class="card bell"><div class="lab"><span>P(μ−σ ≤ X ≤ μ+σ)</span><span>N(μ, σ²)</span></div><div class="big">68.27%</div><svg id="bell" viewBox="0 0 520 150" aria-label="Normal distribution curve"></svg></div>
     <div class="card chip"><div class="lab"><span>Raspberry Pi AI HAT+ · 13 TOPS</span></div><svg viewBox="0 0 220 96" fill="none" stroke="currentColor" stroke-width="1" id="chipart"></svg></div>
-    <div class="card stat"><div class="lab"><span>admin_tasks.delta</span></div><div class="big">−40%</div><p class="mut" style="font-size:13.5px;margin-top:8px">Repetitive staff work removed by workflow automations at WestHaven.</p></div>
+    <div class="card stat"><div class="lab"><span>admin_tasks.delta</span></div><div class="big">−40%</div><p>Repetitive staff work removed by workflow automations at WestHaven.</p></div>
   </div>
 </section>
 
-<section class="tracks">
-  <div><h3>Full-Stack</h3><div class="st">Python, JavaScript</div><div class="tp">Flask | Django | React | PostgreSQL | REST APIs</div></div>
-  <div><h3>Edge AI</h3><div class="st">Python</div><div class="tp">Computer vision | LiDAR | Raspberry Pi | On-device inference</div></div>
-  <div><h3>Systems</h3><div class="st">C++, C</div><div class="tp">Algorithms | Data structures | Debugging</div></div>
-  <div class="dim"><h3>Quant Dev <span class="badge">Coming soon</span></h3><div class="st">C++, Python</div><div class="tp">Probability | Statistics | Low-latency code</div></div>
+<section class="hero" data-hero="skills" hidden>
+  <div class="rv">
+    <div class="eyebrow">02 / Skills</div>
+    <h1>C++, Python and JavaScript, each tied to something I shipped.</h1>
+    <p class="lead">Full-stack web work with Flask, PostgreSQL and REST APIs; on-device computer vision and LiDAR on a Raspberry Pi; and C++ fundamentals in algorithms and data structures. Every skill below points to the build where I used it.</p>
+    <div class="cta"><a class="pill" href="#skills" data-jump="p-skills">See where I've used them ↓</a><a class="pill ghost" href="https://github.com/manny-blip">GitHub</a></div>
+    <div class="meta"><span><b>6</b> languages</span><span><b>4</b> builds</span><span><b>50+</b> daily users at WestHaven</span></div>
+  </div>
+  <div class="bento hb rv">
+    <div class="card mx"><div class="lab"><span>skill × build</span><span><i class="d on"></i> used</span></div>
+      <table><caption class="sr">Which skills were used in which build</caption>
+        <thead><tr><th scope="col">skill</th><th scope="col" title="Safety Home Assistant">SHA</th><th scope="col" title="Sweepdle">SWP</th><th scope="col" title="WestHaven website">WHW</th><th scope="col" title="WestHaven internal apps">WHA</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td><i class="d on"></i><span class="sr">yes</span></td><td><i class="d on"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d on"></i><span class="sr">yes</span></td></tr>
+          <tr><td>JavaScript</td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d on"></i><span class="sr">yes</span></td><td><i class="d on"></i><span class="sr">yes</span></td></tr>
+          <tr><td>PostgreSQL</td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d on"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d on"></i><span class="sr">yes</span></td></tr>
+          <tr><td>HTML/CSS</td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d on"></i><span class="sr">yes</span></td><td><i class="d on"></i><span class="sr">yes</span></td></tr>
+          <tr><td>CV · LiDAR</td><td><i class="d on"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td></tr>
+        </tbody></table>
+      <div class="key" aria-hidden="true">SHA Safety Home Assistant · SWP Sweepdle · WHW WestHaven website · WHA WestHaven internal apps</div>
+    </div>
+    <div class="card stat"><div class="lab"><span>languages.count</span></div><div class="big">6</div><p>C++, Python, JavaScript, C, SQL and HTML/CSS.</p></div>
+    <div class="card stat"><div class="lab"><span>daily_users</span></div><div class="big">50+</div><p>Staff who run resident care on apps I built and maintain.</p></div>
+  </div>
+</section>
+
+<section class="hero" data-hero="about" hidden>
+  <div class="rv">
+    <div class="eyebrow">03 / About</div>
+    <h1>CS student at CSU Chico, building software people rely on.</h1>
+    <p class="lead">I build the web apps WestHaven staff use to run resident care, and AI systems for home safety on my own time. I'm looking for a software engineering internship for Summer 2027, and working toward quantitative development long-term.</p>
+    <div class="cta"><a class="pill" href="mailto:emanvelaz80@icloud.com">Email me</a><a class="pill ghost" href="#about" data-jump="p-about">Experience ↓</a><a class="pill ghost" href="http://www.linkedin.com/in/emmanuel-velasquez-403571340">LinkedIn</a></div>
+    <div class="meta"><span><b>B.S. Computer Science</b> · May 2028</span><span><b>CSU Chico</b></span><span>emanvelaz80@icloud.com</span></div>
+  </div>
+  <div class="bento hb rv">
+    <!-- axis 2023→2029, 6 years; positions are (year − 2023) / 6 -->
+    <div class="card tl"><div class="lab"><span>timeline</span><span>2023 → 2028</span></div>
+      <div class="rows">
+        <div class="r"><span>Matson &amp; Isom · IT consulting intern</span><div class="tk"><i style="--a:9.7%;--b:22.8%"></i></div></div>
+        <div class="r"><span>WestHaven · full-stack developer intern</span><div class="tk"><i id="tl-now" style="--a:48.6%;--b:65%"></i></div></div>
+        <div class="r"><span>SWE internship · Summer 2027 target</span><div class="tk"><i class="tgt" style="--a:73.6%;--b:77.8%"></i></div></div>
+        <div class="r"><span>B.S. Computer Science · CSU Chico</span><div class="tk"><i class="pt" style="--a:89.5%;--b:89.5%"></i></div></div>
+      </div>
+      <div class="axis" aria-hidden="true"><span style="--p:0%">2023</span><span style="--p:16.67%">24</span><span style="--p:33.33%">25</span><span style="--p:50%">26</span><span style="--p:66.67%">27</span><span style="--p:83.33%">28</span><span style="--p:100%">2029</span></div>
+    </div>
+    <div class="card stat"><div class="lab"><span>internship.target</span></div><div class="big">2027</div><p>Software engineering internship, Summer 2027.</p></div>
+    <div class="card stat"><div class="lab"><span>scheduling_errors.delta</span></div><div class="big">−15%</div><p>After usability and access-control work on WestHaven's apps.</p></div>
+  </div>
+</section>
+
+<section class="tracks" id="tracks">
+  <div class="rv"><h3>Full-Stack</h3><div class="st">Python, JavaScript</div><div class="tp">Flask | Django | React | PostgreSQL | REST APIs</div></div>
+  <div class="rv"><h3>Edge AI</h3><div class="st">Python</div><div class="tp">Computer vision | LiDAR | Raspberry Pi | On-device inference</div></div>
+  <div class="rv"><h3>Systems</h3><div class="st">C++, C</div><div class="tp">Algorithms | Data structures | Debugging</div></div>
+  <div class="dim rv"><h3>Quant Dev <span class="badge">Coming soon</span></h3><div class="st">C++, Python</div><div class="tp">Probability | Statistics | Low-latency code</div></div>
 </section>
 
 <!-- PROJECTS -->
 <section class="panel" id="p-projects">
-  <div class="ph"><h2>Projects</h2><p class="mut">Each build is drawn as an exploded view. Drag the slider or hover a part to inspect it.</p></div>
-  <article class="card feat">
+  <div class="ph rv"><h2>Projects</h2><p class="mut">Each build is drawn as an exploded view. Drag the slider or hover a part to inspect it.</p></div>
+  <article class="card feat rv">
     <div class="tx">
-      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge g">Featured</span><span class="badge n">v2 · MVP in progress</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge g">Featured</span><span class="badge n">v2 · MVP in progress</span><span class="idx">01</span></div>
       <h2 style="font-size:clamp(24px,2.6vw,32px)">Safety Home Assistant</h2>
       <p class="mut">A camera and LiDAR detection device for the home. It maps rooms in 3D, tracks people, sees in the dark, and runs its AI on the device, so footage stays in the house.</p>
       <div class="callout"><span class="badge n">New</span><span><b>Redesigned for lower cost.</b> <span class="mut">The new build runs on a Raspberry Pi 5 with the 13 TOPS AI HAT+, in place of the original hardware.</span></span></div>
@@ -182,37 +290,38 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:44px 0 28
     <div class="xv" id="x-cam"><div class="stage"></div>
       <div class="ctl"><span>assembled</span><input type="range" min="0" max="100" value="0" aria-label="Explode the device"><span>exploded</span><button type="button">Explode</button></div></div>
   </article>
-  <div class="uses">
+  <div class="uses rv">
     <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 13 14 5l10 8v10H4z"/><path d="M11 23v-6h6v6"/></svg><h3>Home safety</h3><p>Intruder detection and emergency sensing, including house fires.</p></div>
     <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="14" cy="7" r="3"/><path d="M14 10v8M9 14h10M10 26l4-8 4 8"/></svg><h3>Elderly care</h3><p>Watches for falls and emergencies so help can come sooner.</p></div>
     <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M11 8V4h6v4M11 20v4h6v-4M4 12v4M24 12v4"/></svg><h3>Deaf and blind users</h3><p>A vibrating bracelet alerts the wearer when an intruder is detected.</p></div>
     <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 22 10 10l6 8 4-5 4 9z"/><circle cx="20" cy="6" r="2"/></svg><h3>Room modeling and more</h3><p>3D room maps, item-detection reminders, pet health checks and a standard AI assistant.</p></div>
   </div>
 
+  <div class="sep rv"><span>02–04 · Web platforms</span><span>Flask · JavaScript · PostgreSQL</span></div>
   <div class="pgrid">
-    <article class="card pc">
+    <article class="card pc rv">
       <div class="xv" id="x-swp"><div class="stage"></div><div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Explode Sweepdle"><button type="button">Explode</button></div></div>
       <div class="bd">
-        <div class="lab"><span>Flask · PostgreSQL · Bootstrap</span></div>
+        <div class="lab"><span>Flask · PostgreSQL · Bootstrap</span><span>02</span></div>
         <h3>Sweepdle</h3>
         <p class="mut" style="font-size:14.5px">A daily competitive Minesweeper web app. A Flask backend with REST APIs and PostgreSQL handles accounts, puzzles and stats.</p>
         <ul><li>PostgreSQL schema for users, puzzles, results and leaderboard rankings</li><li>Progressive daily difficulty, guest play, streaks and completion-time stats</li></ul>
         <div class="kpis"><div><b>20+</b><small>daily players in testing</small></div><div><b>1/day</b><small>new puzzle, rising difficulty</small></div></div>
       </div>
     </article>
-    <article class="card pc">
+    <article class="card pc rv">
       <div class="xv" id="x-web"><div class="stage"></div><div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Explode website"><button type="button">Explode</button></div></div>
       <div class="bd">
-        <div class="lab"><span>JavaScript · HTML/CSS · APIs</span></div>
+        <div class="lab"><span>JavaScript · HTML/CSS · APIs</span><span>03</span></div>
         <h3>WestHaven Website &amp; Lead Platform</h3>
         <p class="mut" style="font-size:14.5px">A production marketing website for an assisted-living facility, with tools for prospective-resident leads and admin workflows, and an embedded AI chatbot.</p>
         <div class="kpis"><div><b>~+50%</b><small>monthly lead form submissions</small></div><div><b>~−20%</b><small>repetitive phone inquiries (est.)</small></div></div>
       </div>
     </article>
-    <article class="card pc">
+    <article class="card pc rv">
       <div class="xv" id="x-app"><div class="stage"></div><div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Explode app stack"><button type="button">Explode</button></div></div>
       <div class="bd">
-        <div class="lab"><span>JavaScript · Python · PostgreSQL</span></div>
+        <div class="lab"><span>JavaScript · Python · PostgreSQL</span><span>04</span></div>
         <h3>WestHaven Internal Apps</h3>
         <p class="mut" style="font-size:14.5px">Two internal full-stack web apps for resident records, scheduling, incident tracking, maintenance requests and care documentation.</p>
         <div class="kpis"><div><b>50+</b><small>staff use them daily</small></div><div><b>−40%</b><small>repetitive admin tasks</small></div></div>
@@ -223,19 +332,19 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:44px 0 28
 
 <!-- SKILLS -->
 <section class="panel" id="p-skills">
-  <div class="ph"><h2>Skills</h2><p class="mut">What I use, and where I've used it.</p></div>
+  <div class="ph rv"><h2>Skills</h2><p class="mut">What I use, and where I've used it.</p></div>
   <div class="bento sk">
-    <div class="card w2"><h3>Languages</h3><div class="tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div></div>
-    <div class="card w2"><h3>Web &amp; data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">REST APIs</span><span class="tag">Flask</span><span class="tag">Django</span><span class="tag">React</span><span class="tag">Bootstrap</span></div></div>
-    <div class="card w2"><h3>Edge AI &amp; tools</h3><div class="tags"><span class="tag">Computer vision</span><span class="tag">LiDAR</span><span class="tag">Raspberry Pi</span><span class="tag">Git/GitHub</span><span class="tag">Docker</span><span class="tag">VS Code</span></div></div>
-    <div class="card w4" style="padding:0"><table class="stack"><thead><tr><th>Skill</th><th>Where I've used it</th></tr></thead><tbody>
+    <div class="card w2 rv"><h3>Languages</h3><div class="tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span></div></div>
+    <div class="card w2 rv"><h3>Web &amp; data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">REST APIs</span><span class="tag">Flask</span><span class="tag">Django</span><span class="tag">React</span><span class="tag">Bootstrap</span></div></div>
+    <div class="card w2 rv"><h3>Edge AI &amp; tools</h3><div class="tags"><span class="tag">Computer vision</span><span class="tag">LiDAR</span><span class="tag">Raspberry Pi</span><span class="tag">Git/GitHub</span><span class="tag">Docker</span><span class="tag">VS Code</span></div></div>
+    <div class="card w4 rv" style="padding:0"><table class="stack"><thead><tr><th>Skill</th><th>Where I've used it</th></tr></thead><tbody>
       <tr><td>Python · Flask</td><td>REST backend for accounts, puzzles and stats<em>Sweepdle · WestHaven internal apps</em></td></tr>
       <tr><td>PostgreSQL</td><td>Users, puzzles, results, leaderboards; resident records<em>Sweepdle · WestHaven internal apps</em></td></tr>
       <tr><td>JavaScript · HTML/CSS</td><td>Production marketing site and app frontends<em>WestHaven website · internal apps</em></td></tr>
       <tr><td>Computer vision · LiDAR</td><td>On-device detection and 3D room mapping<em>Safety Home Assistant</em></td></tr>
       <tr><td>Automation</td><td>Workflows that cut repetitive admin work by 40%<em>WestHaven Assisted Living</em></td></tr>
     </tbody></table></div>
-    <div class="card w2"><h3>Leaderboard query</h3><p class="mut" style="font-size:13px;margin-bottom:10px">Sketch of the Sweepdle ranking idea</p>
+    <div class="card w2 rv"><h3>Leaderboard query</h3><p class="mut" style="font-size:13px;margin-bottom:10px">Sketch of the Sweepdle ranking idea</p>
 <pre><span class="c1">SELECT</span> u.name, r.time_ms
 <span class="c1">FROM</span> results r
 <span class="c1">JOIN</span> users u <span class="c1">USING</span> (user_id)
@@ -247,9 +356,9 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:44px 0 28
 
 <!-- ABOUT -->
 <section class="panel" id="p-about">
-  <div class="ph"><h2>About</h2></div>
+  <div class="ph rv"><h2>About</h2></div>
   <div class="ab">
-    <div class="card">
+    <div class="card rv">
       <h3 style="margin-bottom:12px">Hi, I'm Manny.</h3>
       <p class="mut">I'm a Computer Science student at CSU Chico, graduating in 2028, and I'm looking for a software engineering internship for Summer 2027.</p>
       <p class="mut">At WestHaven Assisted Living I build the web apps that staff use to run resident care. Outside work, I build AI systems for real problems, like a home device that watches out for elderly, deaf and blind residents. In the long run, I'm working toward quantitative development.</p>
@@ -257,7 +366,7 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:44px 0 28
         <dt>GitHub</dt><dd><a href="https://github.com/manny-blip">github.com/manny-blip</a></dd>
         <dt>LinkedIn</dt><dd><a href="http://www.linkedin.com/in/emmanuel-velasquez-403571340">emmanuel-velasquez-403571340</a></dd></dl>
     </div>
-    <div class="card">
+    <div class="card rv">
       <div class="lab" style="margin-bottom:6px"><span>experience</span></div>
       <div class="job"><div class="hd"><h3>Full Stack Developer Intern · WestHaven Assisted Living</h3><span class="when">Dec 2025 – Present</span></div>
         <ul><li>Built and maintain 2 internal full-stack web apps (HTML/CSS/JavaScript + Python/PostgreSQL) used daily by 50+ staff for resident records, scheduling and incident tracking.</li><li>Developed frontend, API and database features for incident reporting, maintenance requests and care documentation.</li><li>Designed workflow automations that cut repetitive administrative tasks by 40%.</li><li>Improved usability and kept workflows secure and access-controlled, reducing scheduling errors by 15%.</li></ul></div>
@@ -270,9 +379,9 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:44px 0 28
 </main>
 
 <footer><div class="wrap">
-  <div class="fc">
-    <div><a class="logo" href="#projects"><i>ev</i>Emmanuel Velazquez</a><p class="mut" style="margin-top:10px;font-size:13.5px">Full-stack · Edge AI · Systems</p></div>
-    <div><b>Portfolio</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a></div>
+  <div class="fc rv">
+    <div><a class="logo" href="#home"><i>ev</i>Emmanuel Velazquez</a><p class="mut" style="margin-top:10px;font-size:13.5px">Full-stack · Edge AI · Systems</p></div>
+    <div><b>Portfolio</b><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a></div>
     <div><b>Elsewhere</b><a href="https://github.com/manny-blip">GitHub</a><a href="http://www.linkedin.com/in/emmanuel-velasquez-403571340">LinkedIn</a></div>
     <div><b>Contact</b><a href="mailto:emanvelaz80@icloud.com">emanvelaz80@icloud.com</a></div>
   </div>
@@ -282,10 +391,37 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:44px 0 28
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
-const names=['projects','skills','about'];
-const route=()=>{let h=location.hash.slice(1);if(!names.includes(h))h='projects';
-  names.forEach(n=>{$('#p-'+n).classList.toggle('on',n===h);const a=$(`.tabs a[data-t=${n}]`);n===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});};
+const names=['home','projects','skills','about'];
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* scroll reveal: each element fades + settles 10px once, when it enters the viewport */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('main .rv,footer .rv').forEach(el=>{if(el.closest('.hero'))return;still.matches?el.classList.add('in'):rio.observe(el)});
+
+/* replay the settle on a hero when it becomes active */
+const play=hero=>{const els=hero.querySelectorAll('.rv');els.forEach(e=>e.classList.remove('in'));void hero.offsetWidth;els.forEach(e=>e.classList.add('in'))};
+
+/* router: #projects | #skills | #about drives the hero, the panel and the tab indicator */
+let cur=null;
+const route=()=>{let h=location.hash.slice(1);if(!names.includes(h))h='home';
+  if(h===cur)return;const first=cur===null;cur=h;
+  $('#tracks').hidden=h==='home';
+  names.forEach(n=>{const on=n===h;$('#p-'+n)?.classList.toggle('on',on);$(`[data-hero=${n}]`).hidden=!on;
+    const a=$(`.tabs a[data-t=${n}]`);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.title=h==='home'?'Emmanuel Velazquez':`${h[0].toUpperCase()+h.slice(1)} — Emmanuel Velazquez`;
+  if(!first)scrollTo({top:0,behavior:'instant'});
+  play($(`[data-hero=${h}]`));};
 addEventListener('hashchange',route);route();
+
+/* clicks: re-selecting the current tab returns to the top; data-jump links scroll to their panel */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const n=a.getAttribute('href').slice(1);
+  if(a.dataset.jump){e.preventDefault();if(n!==cur)location.hash=n;
+    $('#'+a.dataset.jump).scrollIntoView({behavior:still.matches?'auto':'smooth',block:'start'});return}
+  if(names.includes(n)&&(n===cur||(!location.hash&&n==='home'))){e.preventDefault();if(location.hash.slice(1)!==n)history.replaceState(null,'','#'+n);scrollTo({top:0,behavior:still.matches?'auto':'smooth'})}});
+
+/* timeline: stretch the WestHaven bar to today (axis 2023 → 2029) */
+{const d=new Date(),y=d.getFullYear()+d.getMonth()/12,p=Math.min(100,Math.max(48.6,(y-2023)/6*100));$('#tl-now').style.setProperty('--b',p.toFixed(1)+'%');}
 
 /* bell curve */
 {const bell=$('#bell'),W=520,b=128,pts=[];for(let i=0;i<=120;i++){const x=i/120*W,z=(x-W/2)/(W/7);pts.push([x,b-110*Math.exp(-(z**2)/2)])}
