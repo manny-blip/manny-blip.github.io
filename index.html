@@ -26,6 +26,7 @@ a{color:inherit;text-underline-offset:3px}
 h1,h2,h3{letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance;font-weight:600}
 h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(22px,2.4vw,28px)}h3{font-size:19px;letter-spacing:-.01em}
 p{margin:0}.mut{color:var(--muted)}
+code{font:.85em "JetBrains Mono",monospace;padding:1px 5px;border-radius:5px;background:var(--soft)}
 ul,ol{margin:0;padding-inline-start:20px}li+li{margin-top:6px}
 
 /* nav */
@@ -123,14 +124,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 footer nav,footer .links{display:flex;gap:20px;flex-wrap:wrap;position:static;background:none;backdrop-filter:none;border:0}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
-/* scroll reveal: fade in once */
-.rv{transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
-.js .rv:not(.in){opacity:0;transform:translate3d(0,10px,0)}
+/* scroll reveal: a slow, soft fade and rise, once per element */
+.rv{transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+.js .rv:not(.in){opacity:0;transform:translate3d(0,18px,0)}
+nav .pill{padding:7px 16px;min-height:36px;font-size:14px}
 
 @media(max-width:900px){.home{grid-template-columns:minmax(0,1fr);min-height:0}.portrait{justify-self:start;width:min(100%,320px)}
 .feat{grid-template-columns:minmax(0,1fr)}.feat .tx{border:0;border-bottom:1px solid var(--line)}
 .blk,.item{grid-template-columns:minmax(0,1fr);gap:12px}}
-@media(max-width:600px){nav .wrap{gap:8px}.logo span{display:none}.tabs a{padding:7px 9px;font-size:14px}
+@media(max-width:600px){nav .pill{display:none}nav .wrap{gap:8px}.logo span{display:none}.tabs a{padding:7px 9px;font-size:14px}
 .xv{min-height:440px;--s:150px;--gap:calc(5px + var(--x) * .4px)}.steps{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr);gap:2px}.skills dd{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.plate,.rv{transition:none}.js .rv:not(.in){opacity:1;transform:none}}
 </style>
@@ -141,6 +143,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="tabs">
     <a href="#home" data-t="home">Home</a><a href="#projects" data-t="projects">Projects</a><a href="#business" data-t="business">EV Web Services</a><a href="#about" data-t="about">About</a>
   </div>
+  <a class="pill ghost" href="Emmanuel_Velazquez_Resume.pdf" target="_blank" rel="noopener">Resume</a>
 </div></nav>
 
 <main class="wrap">
@@ -152,7 +155,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <h1 class="name">Emmanuel<br>Velazquez</h1>
       <p class="lead">Computer science student at CSU Chico. Founder of <b>EV Web Services</b>, where I build websites and web apps for small businesses. Full-stack developer intern at WestHaven Assisted Living.</p>
       <p class="seek"><i aria-hidden="true"></i>Looking for a software engineering internship for Summer 2027</p>
-      <div class="cta"><a class="pill" href="#projects">See my work</a><a class="pill ghost" href="#business">EV Web Services</a><a class="pill ghost" href="mailto:emanvelaz80@icloud.com">Email me</a></div>
+      <div class="cta"><a class="pill" href="#projects">See my work</a><a class="pill ghost" href="Emmanuel_Velazquez_Resume.pdf" target="_blank" rel="noopener">View resume</a><a class="pill ghost" href="mailto:emanvelaz80@icloud.com">Email me</a></div>
     </div>
     <figure class="portrait rv"><img src="manny.jpg" alt="Portrait of Emmanuel Velazquez" width="800" height="1000"></figure>
   </div>
@@ -170,9 +173,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div><span class="badge">In progress</span></div>
       <h2>Safety Home Assistant</h2>
       <p>A home safety device with a camera and LiDAR. It maps rooms in 3D, tracks people, sees in the dark, and runs its AI on the device so footage never leaves the house.</p>
-      <p>Built for home security, fall detection for elderly people, and alerts for deaf and blind users through a vibrating bracelet. Version 2 moves to a Raspberry Pi 5 with the 13 TOPS AI HAT+ to bring the cost down.</p>
+      <p>It detects falls, intruders and fires, and alerts deaf and blind users through a vibrating bracelet.</p>
+      <p>Version 2 runs on a Raspberry Pi 5 with a 13 TOPS AI HAT+, which cut the hardware cost about in half from the original $900 build. INT8-quantized YOLO models run on the Hailo accelerator next to a 3D LiDAR tracking pipeline, at <span class="num">20–30 FPS</span> with <span class="num">35–55 ms</span> latency end to end.</p>
       <ul class="legend" id="lg-cam"></ul>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Computer vision</span><span class="tag">LiDAR</span><span class="tag">Raspberry Pi 5</span><span class="tag">Edge AI</span></div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">YOLO</span><span class="tag">Hailo</span><span class="tag">3D LiDAR</span><span class="tag">Raspberry Pi 5</span></div>
     </div>
     <div class="xv" id="x-cam"><div class="stage"></div>
       <div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Take the device apart"><button type="button">Take apart</button></div></div>
@@ -186,7 +190,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
     <div class="item rv">
       <div><h3>WestHaven internal apps</h3><p class="when">Work · WestHaven Assisted Living</p></div>
-      <div><p>Two web apps staff use for resident records, scheduling, incident reports, maintenance requests and care notes. <span class="num">50+ staff</span> use them every day, and they cut repetitive admin work by <span class="num">40%</span>.</p>
+      <div><p>Two web apps staff use for resident records, scheduling, incident reports, maintenance requests and care notes. I built the features end to end, from the PostgreSQL tables to the screens staff use, and added role-based access so each person only sees the records their role allows. <span class="num">50+ staff</span> use them every day, and they cut repetitive admin work by <span class="num">40%</span>.</p>
         <div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">PostgreSQL</span></div></div>
     </div>
     <div class="item rv">
@@ -195,9 +199,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">APIs</span></div></div>
     </div>
     <div class="item rv">
-      <div><h3>Sweepdle</h3><p class="when">Personal</p></div>
-      <div><p>A daily Minesweeper game where everyone gets the same puzzle. It has accounts, guest play, streaks, times and a leaderboard. <span class="num">20+</span> daily players during testing.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">REST API</span><span class="tag">Bootstrap</span></div></div>
+      <div><h3>Sweepdle</h3><p class="when">Personal · co-built · <a href="https://sweepdle.org" target="_blank" rel="noopener">sweepdle.org ↗</a></p></div>
+      <div><p>A daily Minesweeper game where everyone gets the same board. It has accounts, a daily leaderboard ranked by mines hit and time, a puzzle archive and streaks. <span class="num">20+</span> daily players during testing.</p>
+        <ul class="mut" style="margin-top:10px"><li>Each day's board is generated from a secret seed plus the date, so boards never need to be stored.</li><li>The server only sends back revealed cells (BFS flood fill), so mine locations never reach the browser. <code>select_for_update</code> transactions keep saved games correct under rapid clicks.</li><li>Runs in Docker with Gunicorn on Google Cloud: two VMs behind an HTTPS load balancer with health checks, and Cloud SQL PostgreSQL.</li></ul>
+        <div class="tags"><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">JavaScript</span><span class="tag">Docker</span><span class="tag">Google Cloud</span></div></div>
     </div>
   </div>
 </section>
@@ -206,8 +211,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="panel" id="p-business">
   <div class="intro rv">
     <h1>EV Web Services</h1>
-    <p>I started EV Web Services to build websites and web apps for small businesses in Northern California. I run it myself, from the first call to launch and support.</p>
-    <div class="facts"><span><b>Founder</b></span><span>Glenn County, CA</span><a href="https://evwebservices.com" target="_blank" rel="noopener"><b>evwebservices.com ↗</b></a></div>
+    <p>I started EV Web Services to build websites and web apps for small businesses in Glenn County and the Chico area. I run it myself, from the first call to launch and support.</p>
+    <div class="facts"><span><b>Founder &amp; web developer</b> · since Nov 2026</span><span>Glenn County, CA</span><a href="https://evwebservices.com" target="_blank" rel="noopener"><b>evwebservices.com ↗</b></a></div>
   </div>
 
   <div class="blk rv">
@@ -258,33 +263,37 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="intro rv">
     <h1>About</h1>
     <p>I'm Manny. I study computer science at CSU Chico and graduate in May 2028. I build web apps for WestHaven Assisted Living, run my own web business, and work on AI hardware projects in my spare time. Long term, I want to work in quantitative development.</p>
-    <div class="facts"><a href="mailto:emanvelaz80@icloud.com">emanvelaz80@icloud.com</a><a href="https://github.com/manny-blip" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/emmanuel-velazquez-403571340" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <div class="facts"><span>Orland, CA</span><a href="mailto:emanvelaz80@icloud.com">emanvelaz80@icloud.com</a><a href="tel:+15623493695">(562) 349-3695</a><a href="https://github.com/manny-blip" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/emmanuel-velazquez-403571340" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    <div class="cta" style="margin-top:24px"><a class="pill" href="Emmanuel_Velazquez_Resume.pdf" target="_blank" rel="noopener">View resume</a><a class="pill ghost" href="Emmanuel_Velazquez_Resume.pdf" download>Download PDF</a></div>
   </div>
 
   <div class="blk rv">
     <h2>Experience</h2>
     <div>
-      <div class="job"><div class="hd"><h3>Founder · EV Web Services</h3><span>Present</span></div>
-        <ul class="mut"><li>Run a web design and development business for small businesses in Northern California.</li><li>Handle everything: sales, estimates, design, development, hosting and support.</li><li>Built a bilingual site, quote system and owner dashboard for Fantastic 4 Tree Services.</li></ul></div>
-      <div class="job"><div class="hd"><h3>Full-Stack Developer Intern · WestHaven Assisted Living</h3><span>Dec 2025 – Present</span></div>
-        <ul class="mut"><li>Built and maintain 2 internal web apps used daily by 50+ staff for resident records, scheduling and incident tracking.</li><li>Built frontend, API and database features for incident reports, maintenance requests and care notes.</li><li>Automated workflows that cut repetitive admin work by 40%.</li><li>Improved usability and access control, which cut scheduling errors by 15%.</li></ul></div>
-      <div class="job"><div class="hd"><h3>IT Consulting Intern · Matson &amp; Isom Technology Consulting</h3><span>Aug 2023 – May 2024</span></div>
+      <div class="job"><div class="hd"><h3>Full-Stack Developer Intern · WestHaven Assisted Living</h3><span>Dec 2025 – Present · Orland, CA</span></div>
+        <ul class="mut"><li>Built and maintain 2 internal web apps (Python, PostgreSQL, JavaScript) used daily by 50+ staff for resident records, scheduling and incident tracking.</li><li>Built incident reports, maintenance requests and care notes end to end, from the database to the staff-facing screens.</li><li>Added role-based access so staff only see and edit the records their role allows.</li><li>Automated workflows that cut repetitive admin work by 40%.</li><li>Improved usability and access control, which cut scheduling errors by 15%.</li><li>Built the facility's public website with an AI chatbot that answers common questions from families.</li></ul></div>
+      <div class="job"><div class="hd"><h3>Founder &amp; Web Developer · EV Web Services</h3><span>Nov 2026 – Present · Glenn County, CA</span></div>
+        <ul class="mut"><li>Run my own business building websites and custom web apps for small businesses in Glenn County and the Chico area.</li><li>Handle each project end to end: scoping, written estimates, design, development, deployment and hosting.</li><li>Built a bilingual site, photo-upload quote form and login-protected owner dashboard for Fantastic 4 Tree Services (Supabase, PostgreSQL with Row Level Security, Cloudflare Pages).</li></ul></div>
+      <div class="job"><div class="hd"><h3>IT Consulting Intern · Matson &amp; Isom Technology Consulting</h3><span>Aug 2023 – May 2024 · Chico, CA</span></div>
         <ul class="mut"><li>Documented how consultants find leads, assign roles and use check-ins to keep client projects on track.</li><li>Sat in on team and client meetings about planning and technical decisions.</li></ul></div>
     </div>
   </div>
 
   <div class="blk rv">
     <h2>Education</h2>
-    <div class="job"><div class="hd"><h3>B.S. Computer Science · CSU Chico</h3><span>May 2028</span></div></div>
+    <div class="job"><div class="hd"><h3>B.S. Computer Science · CSU Chico</h3><span>Expected May 2028</span></div>
+      <p class="mut" style="margin-top:4px">Honors in General Education</p>
+      <dl class="skills" style="margin-top:14px"><dt>Coursework</dt><dd>Algorithms &amp; Data Structures, Programming &amp; Algorithms I &amp; II, Discrete Mathematics, Intro to Databases, Server-Side App Development, Embedded Systems Development</dd>
+        <dt>Spring 2027</dt><dd>Machine Learning, Software Engineering, Computer Networks, Theory of Computation</dd></dl></div>
   </div>
 
   <div class="blk rv">
     <h2>Skills</h2>
     <dl class="skills">
       <dt>Languages</dt><dd>C++, Python, JavaScript, C, SQL, HTML/CSS</dd>
-      <dt>Web</dt><dd>Flask, Django, React, PostgreSQL, Supabase, REST APIs, Bootstrap</dd>
-      <dt>Hardware &amp; AI</dt><dd>Computer vision, LiDAR, Raspberry Pi</dd>
-      <dt>Tools</dt><dd>Git/GitHub, Docker, VS Code</dd>
+      <dt>Frameworks &amp; data</dt><dd>Django, Flask, React, REST APIs, PostgreSQL, Supabase, Bootstrap</dd>
+      <dt>AI &amp; hardware</dt><dd>YOLO, INT8 quantization, Hailo, computer vision, 3D LiDAR, Raspberry Pi</dd>
+      <dt>Tools &amp; cloud</dt><dd>Git/GitHub, Docker, Google Cloud (Compute Engine, Cloud SQL, Load Balancing), Cloudflare Pages, VS Code</dd>
     </dl>
   </div>
 </section>
@@ -292,7 +301,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <footer><div class="wrap">
   <span>© 2026 Emmanuel Velazquez</span>
-  <div class="links"><a href="mailto:emanvelaz80@icloud.com">Email</a><a href="https://github.com/manny-blip" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/emmanuel-velazquez-403571340" target="_blank" rel="noopener">LinkedIn</a><a href="https://evwebservices.com" target="_blank" rel="noopener">EV Web Services</a></div>
+  <div class="links"><a href="Emmanuel_Velazquez_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="mailto:emanvelaz80@icloud.com">Email</a><a href="https://github.com/manny-blip" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/emmanuel-velazquez-403571340" target="_blank" rel="noopener">LinkedIn</a><a href="https://evwebservices.com" target="_blank" rel="noopener">EV Web Services</a></div>
 </div></footer>
 
 <script>
@@ -302,8 +311,9 @@ const names=['home','projects','business','about'];
 const titles={home:'Emmanuel Velazquez',projects:'Projects · Emmanuel Velazquez',business:'EV Web Services · Emmanuel Velazquez',about:'About · Emmanuel Velazquez'};
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 
-/* fade each block in once, when it scrolls into view */
-const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+/* fade each block in once, slowly, when it scrolls into view */
+/* elements that appear together come in one after another, 150 ms apart */
+const rio=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--d',(k++*150)+'ms');e.target.classList.add('in');rio.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>still.matches?el.classList.add('in'):rio.observe(el));
 
 /* tabs: the URL hash picks which page is shown (#skills is an old link, now part of About) */
